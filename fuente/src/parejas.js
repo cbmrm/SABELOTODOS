@@ -28,6 +28,13 @@ export function pairSchedule(ids, total, rnd = Math.random) {
   return best.out.map(p => rnd() < .5 ? [p[0], p[1]] : [p[1], p[0]]);
 }
 
+/* Orden de los turnos: el elegido o sorteado. */
+export const ordena = (ids, azar, rnd = Math.random) => {
+  const out = [...ids];
+  if (azar) for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+};
+
 /* Preguntas que no se entienden sin ver las opciones: no salen en la modalidad «sin opciones». */
 export const needsOptions = q => /\b(estos|estas|siguientes|opciones)\b|\b(cuál|quién) de (los|las) /i.test(q);
 

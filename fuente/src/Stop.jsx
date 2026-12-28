@@ -4,6 +4,7 @@ import { sfx, buzz } from './core.js';
 import { Avatar } from './ui.jsx';
 import { Frame, Chips, EndCard, Seguir, BTN_MAIN, BTN_SOFT, CARD, fmtTime, useRecord } from './arcade.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
+import { ordena } from './parejas.js';
 import { usePartida } from './partida.js';
 import { addMatch, addSolo } from './profile.js';
 import { CATS, CATS_BASE, EXTRA_RAPIDO, sortearLetra, empieza, puntuar, mejorRapido } from './stop.js';
@@ -34,7 +35,7 @@ export default function StopGame({ st, set, onExit }) {
     upd(() => ({ usadas }));
     return { ...base, letra, fase: base.modo === 'papel' ? 'listos' : 'turno', turno: 0, resp: base.ids.map(() => ({})), tiempos: base.ids.map(() => null), marcas: {}, suma: base.ids.map(() => 0), queda: base.tiempo };
   };
-  const empezar = () => { if (!T.ok) return; T.remember(); sfx('tick', st.sound); setG(nuevaRonda({ modo, tiempo, rondas, cats, ids: T.ids, ronda: 1, total: T.ids.map(() => 0) })); window.scrollTo(0, 0); };
+  const empezar = () => { if (!T.ok) return; T.remember(); sfx('tick', st.sound); setG(nuevaRonda({ modo, tiempo, rondas, cats, ids: ordena(T.ids, st.azar), ronda: 1, total: T.ids.map(() => 0) })); window.scrollTo(0, 0); };
 
   // reloj del turno: corre contra la hora, así no se para al cambiar de pestaña
   const escribiendo = g?.fase === 'escribir';

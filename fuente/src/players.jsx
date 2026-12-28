@@ -46,6 +46,14 @@ function Dinos({ st, set, players }) {
   </>;
 }
 
+/* Orden de los turnos (vale para todos los juegos en este móvil; se recuerda) */
+export function OrdenTurnos({ st, set, primero = 'Como los marquéis' }) {
+  return <div className="space-y-1.5"><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">Orden de turnos</div>
+    <div className="grid grid-cols-2 gap-2">{[[false, primero], [true, 'Aleatorio']].map(([v, t]) =>
+      <button type="button" key={t} aria-pressed={!!st.azar === v} onClick={() => set(s => ({ ...s, azar: v }))}
+        className={`min-h-11 px-3 rounded-xl text-sm font-bold border-2 ${!!st.azar === v ? 'border-current bg-current/[0.08]' : 'border-stone-300 dark:border-white/15'}`}>{t}</button>)}</div></div>;
+}
+
 /* Elegir quién juega: aparece al empezar cada partida */
 export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupOnly, note }) {
   const others = st.players;
@@ -69,12 +77,13 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
             <Avatar p={p} size={30} /><span className="text-sm font-semibold max-w-[8rem] truncate">{p.name}</span>
             {p.id !== st.soloId ? <button type="button" onClick={() => remove(p.id)} className="h-7 w-7 grid place-items-center rounded-full bg-rose-500 text-white" aria-label={`Quitar a ${p.name}`}><X className="w-4 h-4" /></button> : <span className="w-2" />}</span>;
           return <button type="button" key={p.id} onClick={() => toggle(p.id)} className={`flex items-center gap-2 pl-1 pr-3 h-11 rounded-full border-2 transition active:scale-95 ${on ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-md' : 'border-stone-300 dark:border-white/15 bg-white dark:bg-transparent text-stone-700 dark:text-slate-300'}`}>
-            <Avatar p={p} size={30} /><span className="text-sm font-semibold max-w-[8rem] truncate">{p.name}</span>{on && !single && <span className="text-[10px] font-black opacity-60">{pos + 1}º</span>}{on && single && <Check className="w-4 h-4" />}</button>; })}
+            <Avatar p={p} size={30} /><span className="text-sm font-semibold max-w-[8rem] truncate">{p.name}</span>{on && !single && !st.azar && <span className="text-[10px] font-black opacity-60">{pos + 1}º</span>}{on && single && <Check className="w-4 h-4" />}</button>; })}
         {others.length > 1 && <button type="button" onClick={() => setEditing(e => !e)} className="h-11 px-3 rounded-full text-xs font-bold text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white flex items-center gap-1"><Pencil className="w-3.5 h-3.5" />{editing ? 'Listo' : 'Quitar nombres'}</button>}
       </div>
       <AddPlayer set={set} compact onAdded={(id) => setTeam(t => single ? [id] : [...t, id])} />
       <Dinos st={st} set={set} players={team.map(id => others.find(p => p.id === id)).filter(Boolean)} />
-      <p className="text-xs text-stone-600 dark:text-slate-400">{note ? note : single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores. El orden de los turnos es el orden en que los marques.' : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
+      <p className="text-xs text-stone-600 dark:text-slate-400">{note ? note : single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores.' : st.azar ? `Jugaréis ${team.length} por turnos; el orden se sortea al empezar cada partida.` : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
+      {!single && team.length > 1 && <OrdenTurnos st={st} set={set} />}
     </div>}
   </div>;
 }

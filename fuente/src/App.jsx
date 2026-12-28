@@ -26,7 +26,7 @@ import { DinoFutbol } from './Futbol.jsx';
 import OnlineHub from './Online.jsx';
 import TorneoView from './Torneo.jsx';
 import { tourAdvance } from './torneo.js';
-import { pairTotal, pairSchedule, needsOptions } from './parejas.js';
+import { pairTotal, pairSchedule, needsOptions, ordena } from './parejas.js';
 import { RoundG3 } from './Ojimetro.jsx';
 import Competitivo, { nuevaCompetitiva } from './Competitivo.jsx';
 import WordleGame from './Wordle.jsx';
@@ -309,7 +309,8 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     if (!review) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } }));
     return r;
   };
-  const begin = (ids, d = false, md = null, du = false) => {
+  const begin = (elegidos, d = false, md = null, du = false) => {
+    const ids = ordena(elegidos, st.azar);
     fallos.current = [];
     used.current = new Set(); setDaily(d); setMode(md); setLeft(60); dueling.current = du; lastOk.current = true;
     const pl = parejas && !d && !md && !du && ids.length > 2 ? pairSchedule(ids, pairTotal(ids.length, roundLen)) : null;

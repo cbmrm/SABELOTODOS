@@ -7,6 +7,7 @@ import { usePartida, borrarPartida } from './partida.js';
 import { ShareButton } from './share.jsx';
 import { TABU, TABU_CATS } from './data_tabu.js';
 import * as J from './tabu.js';
+import { OrdenTurnos } from './players.jsx';
 
 const POR_W = new Map(TABU.map(c => [c.w, c]));
 const NOMBRES = ['Equipo 1', 'Equipo 2', 'Equipo 3', 'Equipo 4'];
@@ -56,7 +57,7 @@ export default function TabuGame({ st, set, onExit }) {
     const cartas = cat === 'Mixto' ? TABU : TABU.filter(c => c.cat === cat);
     borrarPartida('g25');
     upd(() => ({ n, nombres, seg, turnos, cat }));
-    setP(J.nuevaPartida({ equipos, segundos: seg, turnos, mazo: J.mazo(cartas, rec.vistas) }));
+    setP(J.nuevaPartida({ equipos, segundos: seg, turnos, mazo: J.mazo(cartas, rec.vistas), sale: st.azar ? Math.floor(Math.random() * equipos.length) : 0 }));
   };
   const empezar = () => { setQuedan(p.segundos); setPausa(false); setP(J.empezarTurno(p)); };
   const marcar = r => {
@@ -79,6 +80,7 @@ export default function TabuGame({ st, set, onExit }) {
         {nombres.slice(0, n).map((x, i) => <input key={i} value={x} maxLength={18} aria-label={`Nombre del equipo ${i + 1}`} onChange={e => setNombres(a => a.map((v, k) => (k === i ? e.target.value : v)))}
           className="min-w-0 h-11 px-3 rounded-xl bg-white dark:bg-white/5 border border-stone-300 dark:border-white/15 text-base font-semibold" />)}
       </div>
+      <OrdenTurnos st={st} set={set} primero="Empieza el primero" />
       <Chips label="Tiempo" value={seg} onChange={setSeg} options={[[30, '30 s'], [60, '60 s'], [90, '90 s'], [120, '2 min']]} />
       <Chips label="Turnos por equipo" value={turnos} onChange={setTurnos} options={[[1, '1'], [3, '3'], [5, '5']]} />
       <Chips label="Categoría" value={cat} onChange={setCat} options={['Mixto', ...TABU_CATS].map(c => [c, c])} />

@@ -7,13 +7,15 @@ import { RoundG4, RoundG4Oral } from './Choice.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { BASE, card } from './shared.jsx';
 import { markSeen, fmt, dinoDe } from './core.js';
+import { ordena } from './parejas.js';
 import { usePartida } from './partida.js';
 import { recordQ, recordEnd, addMatch, addSolo, describeQ } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { isDino } from './DinoIcon.jsx';
 import { useUI } from './ui.jsx';
 
-export function nuevaCompetitiva(st, ids, futbol, tiempo, parejas = false, abierta = false) {
+export function nuevaCompetitiva(st, elegidos, futbol, tiempo, parejas = false, abierta = false) {
+  const ids = ordena(elegidos, st.azar);
   const G = { ids, pares: parejas && ids.length > 2 ? sorteoParejas(ids) : null, futbol, tiempo, abierta, filas: {}, usadas: {}, preguntadas: [], cat: null, sel: null, turno: 0, sc: {}, hits: {}, f: 'ruleta' };
   if (ids.length > 1) G.f = 'pasar';
   return futbol ? conTema(st, G, 'Fútbol') : G;

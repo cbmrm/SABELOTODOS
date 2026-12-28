@@ -217,3 +217,18 @@ test('competitivo por parejas: juega una pareja, puntúan los dos y todos los mi
   H = juega(H, par[0], 'elegir', 0); H = juega(H, par[1], 'resp', H.sec.a);
   assert.deepEqual([H.pub.sc[par[0]], H.pub.sc[par[1]], H.pub.sc[fuera]], [100, 100, 0]);
 });
+
+test('orden aleatorio: se sortea al empezar, no cambia al tomar el relevo y sin él manda la llegada', () => {
+  const ids = ['a', 'b', 'c', 'd'], al = { now: 1, rnd: () => 0, banco: BANCO_C };
+  assert.deepEqual(F.iniciar('g31', ids, {}, al).pub.ids, ids);
+  const H = F.iniciar('g31', ids, { azar: true }, al);
+  assert.deepEqual(H.pub.ids, ['b', 'c', 'd', 'a']); assert.equal(H.pub.quien, 'b');
+  const D = F.iniciar('g26', ids, { azar: true }, al);
+  assert.equal(D.pub.dib, 'b');
+  assert.deepEqual(F.retomar(D.pub, al).pub.ids, D.pub.ids);
+  const T = F.iniciar('g25', ids, { azar: true }, al);
+  assert.deepEqual(T.pub.eq, [['c', 'a'], ['d', 'b']]); assert.equal(T.pub.equipo, 1); assert.equal(T.pub.da, 'd');
+  const R = F.retomar(T.pub, al);
+  assert.deepEqual([R.pub.eq, R.pub.equipo, R.pub.da], [T.pub.eq, 1, 'd']);
+  assert.equal(F.iniciar('g25', ids, {}, al).pub.equipo, 0);
+});
