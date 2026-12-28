@@ -52,7 +52,7 @@ for (const r of g4) {
   if (!Number.isInteger(r.a) || r.a < 0 || r.a > 3) err('g4', r.id, 'índice de respuesta no válido');
   if (!nonEmpty(r.x) && !/^g4-(f?n|m|p|q|r|s|dp|pt)/.test(r.id)) warn('g4', r.id, 'sin explicación');
 }
-duplicates('g4', g4, r => fold(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, ''));
+duplicates('g4', g4.filter(r => !r.foto), r => fold(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, ''));
 
 // ¿Dónde ocurre? (g2): 4 países distintos y la respuesta no aparece en el enunciado.
 const g2 = QBANK.g2; uniqueIds('g2', g2);

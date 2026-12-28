@@ -8,9 +8,9 @@ import { POR_ID } from './data_quesitos.js';
 /* los quesitos del Trivial clásico (el cine va con Arte y Literatura y, en vez de Espectáculos, está Curiosidades) */
 export const CATS_RULETA = ['Geografía', 'Historia', 'Arte, Literatura y Cine', 'Ciencias y Naturaleza', 'Deportes y Pasatiempos', 'Curiosidades'];
 export const QUESITO = { 'Geografía': '#4AA8FF', 'Historia': '#FFD23F', 'Arte, Literatura y Cine': '#C98A4B', 'Ciencias y Naturaleza': '#5FD36A', 'Deportes y Pasatiempos': '#FF9F45', 'Curiosidades': '#C3A6FF', 'Fútbol': '#5FD08A' };
-const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos', 'Curiosidades': 'Curiosidades' };
+const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos', 'Curiosidades': 'Curiosidades', '¿Dónde estoy?': 'Geografía' };
 const EN = new Map(Object.entries(POR_ID).flatMap(([q, l]) => l.split(' ').map(id => [id, q])));
-export const quesitoDe = r => (r.id?.startsWith('g4-dp') || r.id?.startsWith('g4-ptd') ? 'Deportes y Pasatiempos' : EN.get(r.id) || DE_CAT[r.cat] || null);
+export const quesitoDe = r => (r.id?.startsWith('g4-dp') || r.id?.startsWith('g4-ptd') ? 'Deportes y Pasatiempos' : r.ques || EN.get(r.id) || DE_CAT[r.cat] || null);
 export const CASILLAS = 15;
 const NIVELES = ['Fácil', 'Media', 'Difícil'];
 const AUTO = { 'Fácil': 15, 'Media': 20, 'Difícil': 25 };

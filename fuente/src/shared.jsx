@@ -13,7 +13,7 @@ for (const g of Object.keys(QCOUNT)) Object.defineProperty(BASE, g, { enumerable
 Object.defineProperty(BASE, 'g22', { enumerable: true, get: () => silPool() });   // siluetas: se calculan la primera vez que se usan
 export { QCOUNT };
 export const GAMES = [
-  { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '6 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
+  { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '7 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
   { id: 'g24', title: 'El impostor', short: 'El impostor', sub: 'Descubre quién finge', icon: VenetianMask, accent: 'rose', active: true, blurb: 'Todos veis la misma palabra menos uno. Dad pistas y votad quién miente. De 3 a 12 con un solo móvil.' },
   { id: 'g23', title: '¿Quién soy?', short: '¿Quién soy?', sub: 'Personajes con pistas', icon: UserRound, accent: 'violet', active: true, blurb: 'Cinco pistas de un personaje, de difícil a fácil. Cuanto antes aciertes, más puntos.' },
   { id: 'g3', title: 'Ojímetro', short: 'Ojímetro', sub: 'Estimación a ojo', icon: Gauge, accent: 'amber', active: true, blurb: 'Nadie sabe el número. Tú tampoco. Acércate todo lo que puedas.' },

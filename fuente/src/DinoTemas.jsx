@@ -39,6 +39,7 @@ const T = {
   'Historia': ['#FF8F6B', dino('Corona'), 'columna'],
   'Ciencia': ['#8FD3FF', dino('Nada', 'Gafas redondas'), 'matraz'],
   'Arte y cultura': ['#FFD23F', dino('Flor'), 'paleta'],
+  '¿Dónde estoy?': ['#5FE0D0', dino('Vaquero'), 'chincheta'],
   'Curiosidades': ['#C3A6FF', dino('Detective', 'Monóculo'), 'duda'],
   'Fútbol': ['#5FD08A', dino('Deportista'), 'balon'],
   'Países': ['#9BE38A', dino('Vaquero'), 'mapa'],

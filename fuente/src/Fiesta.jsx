@@ -14,13 +14,15 @@ import { CATEGORIAS as CAT_IMP } from './impostor.js';
 import { CATS as CAT_STOP, empieza } from './stop.js';
 import { CATEGORIAS as CAT_DIB, NIVELES, PUNTOS } from './dibuja_palabras.js';
 import { TABU_CATS } from './data_tabu.js';
+import { Foto } from './Foto.jsx';
+import { disponibles } from './fotos.js';
 import { sfx, buzz, markSeen } from './core.js';
 import { recordEnd, addMatch } from './profile.js';
 import * as F from './fiesta.js';
 import * as NET from './net.js';
 
 export const opcionesDe = (st, g) => ({ ...F.OPCIONES[g], ...st.arc?.fiesta?.[g] });
-const bancoG31 = st => { const hid = st.hidden?.g4 || []; return BASE.g4.concat(st.ai.g4 || []).filter(r => !hid.includes(r.id)); };
+const bancoG31 = st => { const hid = st.hidden?.g4 || []; return disponibles(BASE.g4.concat(st.ai.g4 || [])).filter(r => !hid.includes(r.id)); };
 const guardaOpciones = (set, g, o) => set(s => ({ ...s, arc: { ...(s.arc || {}), fiesta: { ...(s.arc?.fiesta || {}), [g]: { ...(s.arc?.fiesta?.[g] || {}), ...o } } } }));
 const conMixto = l => ['Mixto', ...l].map(c => [c, c]);
 
@@ -419,6 +421,7 @@ function Competitiva({ J }) {
     <div className={`${CARD} space-y-3`}>
       <p className="text-center text-sm font-bold">{pub.cat} · {celda.v} puntos · {celda.d}</p>
       <p className="font-display text-2xl font-extrabold leading-tight">{pub.q.t}</p>
+      <Foto key={pub.q.id} id={pub.q.id} resuelta={rev} />
       {!abierta && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{pub.q.o.map((o, i) => <button key={i} type="button" disabled={rev || !mia || elegida !== null} onClick={() => { setElegida(i); enviar('resp', i); }}
         className="quiz-opt" data-st={rev ? (pub.res.a === i ? 'ok' : pub.res.c === i ? 'bad' : 'dim') : elegida !== null ? (elegida === i ? 'pick' : 'dim') : 'idle'}><span className="flex-1 leading-snug">{o}</span></button>)}</div>}
       {abierta && pub.f === 'pregunta' && <div className="text-center space-y-3"><p className="font-bold">{mia ? 'Decid la respuesta en voz alta.' : 'Contestan en voz alta.'}</p>
