@@ -30,6 +30,7 @@ export function OpcionesFiesta({ g, st, set, roster }) {
   const o = opcionesDe(st, g), pon = v => guardaOpciones(set, g, v);
   const no = F.puedeEmpezar(g, roster.map(p => p.pid), o);
   return <div className="space-y-4">
+    {g !== 'g27' && <Pick cols label="Orden de turnos" opts={[[false, 'Por llegada'], [true, 'Aleatorio']]} val={!!o.azar} on={azar => pon({ azar })} />}
     {g === 'g31' && <>
       <p className="text-sm opacity-70">Por turnos (hasta 5 cada uno): se gira la ruleta y se elige una de las 15 preguntas del quesito que salga, de 100 a 1.500 puntos. Fallar no resta.</p>
       <Pick cols label="Cómo competís" opts={[[false, 'Individual'], [true, 'En parejas']]} val={o.parejas} on={parejas => pon({ parejas })} />

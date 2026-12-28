@@ -4,6 +4,7 @@ import { Undo2, Trash2, Eye, Check, SkipForward, X, Timer } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { recordEnd, addMatch } from './profile.js';
 import { WhoPlays } from './players.jsx';
+import { ordena } from './parejas.js';
 import { Avatar } from './ui.jsx';
 import { Frame, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir } from './arcade.jsx';
 import { usePartida } from './partida.js';
@@ -104,7 +105,7 @@ export default function DibujaGame({ st, set, onExit }) {
 
   const empezar = () => {
     set(s => ({ ...s, lastTeam: team }));
-    setG({ team, cfg, turn: 0, scores: {}, log: [] }); setFase('pasa');
+    setG({ team: ordena(team, st.azar), cfg, turn: 0, scores: {}, log: [] }); setFase('pasa');
   };
   const verPalabras = () => { setOps(opciones(g.cfg.cat, g.cfg.nivel, st.seen?.g26)); setFase('elige'); };
   const elegir = o => {

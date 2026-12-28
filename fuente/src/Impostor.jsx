@@ -5,6 +5,7 @@ import { sfx, buzz, markSeen } from './core.js';
 import { Frame, Chips, BTN_MAIN, BTN_SOFT, CARD, Seguir } from './arcade.jsx';
 import { borrarPartida, usePartida } from './partida.js';
 import { WhoPlays, useTeam } from './players.jsx';
+import { ordena } from './parejas.js';
 import { addMatch } from './profile.js';
 import { Avatar, Burst, useUI } from './ui.jsx';
 import { CATEGORIAS, MIN_JUGADORES, MAX_JUGADORES, elegirPalabra, repartir, ganaImpostor, puntuar } from './impostor.js';
@@ -28,7 +29,7 @@ export default function ImpostorGame({ st, set, onExit }) {
   const nueva = (ids, marcador, rondas) => {
     const p = elegirPalabra(cat, st.seen?.g24);
     set(s => ({ ...s, seen: { ...s.seen, g24: markSeen(s.seen?.g24, [p.id]) } }));
-    setG({ r: repartir(ids, p), turno: 0, acusado: null, gana: null, marcador, rondas });
+    setG({ r: repartir(ordena(ids, st.azar), p), turno: 0, acusado: null, gana: null, marcador, rondas });
     setPhase('pasar');
   };
   const empezar = () => {
