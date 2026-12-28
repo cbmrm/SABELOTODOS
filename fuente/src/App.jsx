@@ -5,6 +5,7 @@ import { DinoTemas } from './DinoTemas.jsx';
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
+import { CAT_FOTO, disponibles } from './fotos.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, dinoDe, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { useDatos } from './datos.js';
@@ -160,6 +161,7 @@ function poolFilter(gid, st) {
     if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
     else all = all.filter(r => r.cat !== 'Fútbol');   // «Mixto» no incluye el fútbol: tiene su propia sección
     if (st.triviaDiff && st.triviaDiff !== 'Todas') all = all.filter(r => r.d === st.triviaDiff);
+    all = disponibles(all);
   }
   return all;
 }
@@ -271,7 +273,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
 
   const today = () => new Date().toLocaleDateString('sv-SE');
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const dailyList = (tot = 5) => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, tot);
+  const dailyList = (tot = 5) => disponibles(BASE[gid]).filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, tot);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
     if (dueling.current && duel) { const r = BASE[gid].find(r => r.id === duel.ids[idx]) || null; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
@@ -314,7 +316,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     used.current = new Set(); setDaily(d); setMode(md); setLeft(60); dueling.current = du; lastOk.current = true;
     const pl = parejas && !d && !md && !du && ids.length > 2 ? pairSchedule(ids, pairTotal(ids.length, roundLen)) : null;
     setPairs(pl);
-    const r = draw(q, 0, pl ? pl.length : (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : 'No hay preguntas con esos filtros.'); return; }
+    const r = draw(q, 0, pl ? pl.length : (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : gid === 'g4' && st.triviaCat === CAT_FOTO ? 'Las preguntas con foto necesitan internet la primera vez.' : 'No hay preguntas con esos filtros.'); return; }
     roundIds.current = [r.id];
     setTeamIds(ids); setTurn(0); setN(0); setScores({}); setHits({}); setQ(r); setAnswered(false); setHandoff(ids.length > 1); setPhase('play'); window.scrollTo({ top: 0 });
   };
@@ -417,7 +419,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       </div>}
       </> : <>
       {gid === 'g4' && <div className="space-y-3">
-        {!futbol && <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />}
+        {!futbol && <DinoTemas opts={['Mixto', ...CATS, CAT_FOTO]} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />}
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
       </div>}
       {gid === 'g23' && <Pick wrap label="Categoría" opts={['Mixto', ...QUIEN_CATS]} val={st.quienCat || 'Mixto'} on={c => set(s => ({ ...s, quienCat: c }))} />}

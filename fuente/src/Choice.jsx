@@ -1,3 +1,4 @@
+import { Foto } from './Foto.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, X, Timer, Star, Zap, Stamp, MapPin, Newspaper, Triangle, Diamond, Circle, Square } from 'lucide-react';
 import { shuffle, sfx, fmt, buzz } from './core.js';
@@ -132,6 +133,7 @@ export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
           <span className={`absolute inset-0 grid place-items-center text-xl font-black tabular-nums ${!done && left <= 5 ? 'animate-pulse text-rose-300' : ''}`}>{done ? '—' : Math.ceil(left)}</span>
         </div>
       </div>
+      <Foto id={r.id} resuelta={done} />
       <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">{c.order.map((i, k) => {
         const picked = c.answer === i, ok = i === r.a;
         return <button type="button" key={i} disabled={done} onClick={() => c.choose(i)}
@@ -161,6 +163,7 @@ export function RoundG4Oral({ tlim, r, timed, sound, onResult, onNext, nextLabel
         <p className="flex-1 min-w-0 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">{r.q}</p>
         {timed && limit > 0 && <span className={`w-16 h-16 shrink-0 grid place-items-center rounded-full border-4 border-yellow-300/60 text-xl font-black tabular-nums ${!seen && left <= 5 ? 'animate-pulse text-rose-300' : ''}`}>{seen ? '—' : Math.ceil(left)}</span>}
       </div>
+      <Foto id={r.id} resuelta={seen} />
       {!seen ? <div className="relative mt-6 space-y-3 text-center">
         <p className="text-white/80 text-sm font-semibold">Decid la respuesta en voz alta y después destapadla.</p>
         <button type="button" onClick={() => setSeen(true)} className="w-full min-h-14 rounded-2xl bg-white text-violet-800 font-display font-extrabold text-xl active:scale-[.98] transition">Ver respuesta</button>

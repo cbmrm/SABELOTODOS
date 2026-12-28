@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react';
 import { Ruleta, Tablero } from './Ruleta.jsx';
 import { tablero, girar, valor, turnosPor, segundos, sorteoParejas, celdasPara, jugada, cambiar } from './competitivo.js';
 import { RoundG4, RoundG4Oral } from './Choice.jsx';
+import { disponibles } from './fotos.js';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { BASE, card } from './shared.jsx';
 import { markSeen, fmt, dinoDe } from './core.js';
@@ -18,7 +19,7 @@ export function nuevaCompetitiva(st, ids, futbol, tiempo, parejas = false, abier
   if (ids.length > 1) G.f = 'pasar';
   return futbol ? conTema(st, G, 'Fútbol') : G;
 }
-const bancoDe = st => { const hid = st.hidden?.g4 || []; return BASE.g4.concat(st.ai.g4 || []).filter(r => !hid.includes(r.id)); };
+const bancoDe = st => { const hid = st.hidden?.g4 || []; return disponibles(BASE.g4.concat(st.ai.g4 || [])).filter(r => !hid.includes(r.id)); };
 /* pone el tema del turno y, la primera vez que sale, saca sus 15 preguntas */
 function conTema(st, G, cat) {
   if (G.filas[cat]) return { ...G, cat };

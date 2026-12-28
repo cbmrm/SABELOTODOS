@@ -7,6 +7,8 @@ import { BASE, GAMES, Pick, Steps, AIPanel } from './shared.jsx';
 import { LeccionFallos, cerrarLeccion } from './Leccion.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import { CATS } from './data4.js';
+import { Foto } from './Foto.jsx';
+import { CAT_FOTO } from './fotos.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
@@ -586,7 +588,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       </>}
       {two && step === 2 && !tour && (st.missed?.[gs.g] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gs.g].length})`]]} val={!!st.review?.[gs.g]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gs.g]: v } }))} />}
       {has('g4') && (amHost ? step === 2 && <>
-        <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
+        <DinoTemas opts={['Mixto', ...CATS, CAT_FOTO]} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : !tour && <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
       {two && step === 2 && has('g23') && <Pick wrap label={tour ? 'Categoría · ¿Quién soy?' : 'Categoría'} opts={['Mixto', ...QUIEN_CATS].map(c => [c, c])} val={st.quienCat || 'Mixto'} on={v => set(x => ({ ...x, quienCat: v }))} />}
@@ -637,6 +639,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
       {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
       {q.g === 'g23' ? <PistasOnline key={rk} h={q.p.split('¦').slice(0, 5)} tl={gs.tl} all={rev} />
         : <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>}
+      {q.g === 'g4' && <Foto key={q.id} id={q.id} resuelta={rev} />}
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>}
     {q.num && showRes && <NumReveal q={q} gs={gs} roster={roster} />}

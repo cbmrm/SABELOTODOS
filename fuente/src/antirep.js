@@ -9,7 +9,8 @@ const STOPW = new Set('cual quien donde como cuando cuantos cuantas cuanto cuant
 const WORDS = new Map();
 const words = t => { let w = WORDS.get(t); if (!w) WORDS.set(t, w = new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(x => x.length > 4 && !STOPW.has(x)) || [])); return w; };
 export const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g23' ? FOLD(r.o?.[r.a]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
-const alike = (a, b) => { const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++; return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2); };
+// las preguntas con foto se parecen en el texto («¿En qué país…?») pero son distintas: ahí manda la foto
+const alike = (a, b) => { if (a.foto || b.foto) return false; const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++; return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2); };
 // ¿son dos rondas demasiado parecidas para salir en la misma partida?
 export function tooClose(gid, a, b) {
   const x = answerOf(gid, a); if (x && x === answerOf(gid, b)) return true;

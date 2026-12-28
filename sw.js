@@ -4,8 +4,9 @@ const V = 'glh-v169', FILES = ['./', './index.html', './manifest.webmanifest', '
 const DATOS = ["datos/preguntas.8613291396.json","datos/banderas.90c446a02d.txt","datos/mapa.fdf83ebdcd.txt","datos/firebase.3842e9e587.js","datos/letra1.f11d729bb0.woff2","datos/letra2.a389d97de5.woff2"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })).concat(DATOS))).then(() => self.skipWaiting())); });
 // lo leído en Aprender tiene su propia caché: no se borra al publicar una versión nueva
-const APR = 'glh-aprender', ESPERA = 3000;
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== APR).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// las fotos de «¿Dónde estoy?» se bajan al salir y se quedan guardadas para jugar sin conexión
+const APR = 'glh-aprender', FOTOS = 'glh-fotos', ESPERA = 3000;
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== APR && k !== FOTOS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
@@ -13,6 +14,7 @@ self.addEventListener('fetch', e => {
   const pagina = e.request.mode === 'navigate';
   // los datos llevan la huella del contenido en el nombre: si está guardado, vale
   if (url.pathname.includes('/datos/')) { e.respondWith(caches.match(e.request).then(m => m || fetch(e.request))); return; }
+  if (url.pathname.includes('/fotos/')) { e.respondWith(caches.open(FOTOS).then(c => c.match(e.request).then(m => m || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })))); return; }
   const cache = url.pathname.includes('/aprender/') ? APR : V;
   // La página se revalida siempre con el servidor: GitHub Pages deja guardarla 10 minutos y se veía la versión anterior.
   const red = fetch(e.request, pagina ? { cache: 'no-cache' } : {}).then(r => { if (r.ok) { const c = r.clone(); caches.open(cache).then(x => x.put(e.request, c)); } return r; });
