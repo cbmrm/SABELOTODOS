@@ -10,12 +10,13 @@ import { opciones, puntos as puntosDibujo } from './dibuja_palabras.js';
 import { TABU } from './data_tabu.js';
 import * as J from './tabu.js';
 import * as C from './competitivo.js';
+import { ordena } from './parejas.js';
 
 export const FIESTA = ['g24', 'g26', 'g27', 'g25', 'g31'];   // g31: Trivia competitiva
 export const MINIMO = { g24: MIN_JUGADORES, g25: 4, g26: 2, g27: 2, g31: 2 };
 export const GIRO_ONLINE = 5000, VER_RESPUESTA = 12000;
 export const GRACIA_STOP = 1500, VER_DIBUJO = 7000;
-export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {} }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla' }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE }, g31: { tiempo: 'auto', futbol: false, parejas: false, abierta: false } };
+export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true, azar: false }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {}, azar: false }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla', azar: false }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE }, g31: { tiempo: 'auto', futbol: false, parejas: false, abierta: false, azar: false } };
 
 const texto = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n) : '';
 const ceros = ids => Object.fromEntries(ids.map(id => [id, 0]));
@@ -36,10 +37,12 @@ export function puedeEmpezar(g, ids, opts = {}) {
 }
 
 /* ---------- empezar (o «otra ronda / otra partida»: se pasa el H anterior) ---------- */
-export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [], banco = [] }, antes = null) {
+export function iniciar(g, llegada, opts, { now, rnd = Math.random, vistas = [], banco = [], mismoOrden = false }, antes = null) {
   const o = { ...OPCIONES[g], ...opts };
   const sigue = antes && antes.g === g && antes.pub;
   const k = sigue ? antes.pub.k : 0;
+  // orden de los turnos: el de llegada o sorteado (al tomar el relevo, el que ya había)
+  const sortea = o.azar && !mismoOrden, ids = ordena(llegada, sortea, rnd);
   const base = { g, pub: { g, k, ids: [...ids], opts: o, sc: ceros(ids) }, sec: {} };
   if (g === 'g31') {
     const pares = o.parejas && ids.length > 2 ? C.sorteoParejas(ids, rnd) : null;
@@ -65,11 +68,13 @@ export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [], ban
     return turnoDibujo({ ...base, pub: { ...base.pub, total: ids.length * o.vueltas }, sec: { vistas: usadas } }, 0, rnd);
   }
   if (g === 'g25') {
-    const eq = equipos(ids, o.eq);
+    // los equipos salen del orden de llegada; al azar se sortea quién da antes las pistas y qué equipo empieza
+    const eq = mismoOrden ? antes.pub.eq : equipos(llegada, o.eq).map(e => ordena(e, sortea, rnd));
+    const sale = mismoOrden ? antes.pub.sale || 0 : sortea && rnd() < .5 ? 1 : 0;
     const cartas = o.cat === 'Mixto' ? TABU : TABU.filter(c => c.cat === o.cat);
     const usadas = sigue ? antes.sec?.vistas || vistas : vistas;
-    const p = J.nuevaPartida({ equipos: ['Equipo 1', 'Equipo 2'], segundos: o.seg, turnos: o.turnos, mazo: J.mazo(cartas, usadas, rnd) });
-    return tabu(fase(base, 'pasa', { eq, hasta: 0 }, { vistas: usadas }), p);
+    const p = J.nuevaPartida({ equipos: ['Equipo 1', 'Equipo 2'], segundos: o.seg, turnos: o.turnos, mazo: J.mazo(cartas, usadas, rnd), sale });
+    return tabu(fase(base, 'pasa', { eq, sale, hasta: 0 }, { vistas: usadas }), p);
   }
   return base;
 }
@@ -143,7 +148,7 @@ export function retomar(pub, ctx) {
     if (pub.f === 'ruleta') return h;
     return conTema(fase(h, pub.f, { q: null, res: null, sol: null, abre: null }), pub.cat, 'tablero');
   }
-  const H = iniciar(pub.g, pub.ids, pub.opts, ctx, antes);
+  const H = iniciar(pub.g, pub.ids, pub.opts, { ...ctx, mismoOrden: true }, antes);
   if (pub.g === 'g27') return conPub(H, { total: pub.total, sc: pub.total, ronda: pub.ronda });
   if (pub.g === 'g26') {
     const h = { ...H, pub: { ...H.pub, sc: pub.sc } }, turno = pub.turno + (pub.f === 'visto' ? 1 : 0);

@@ -14,10 +14,10 @@ export function mazo(cartas, vistas = [], rnd = Math.random) {
 }
 export const recordar = (vistas, w) => [...vistas.filter(x => x !== w), w];
 
-export function nuevaPartida({ equipos, segundos, turnos, mazo: m }) {
-  return { equipos, segundos, turnos, mazo: m, pos: 0, turno: 0, jugadas: [], puntos: equipos.map(() => 0), fase: 'pasa' };
+export function nuevaPartida({ equipos, segundos, turnos, mazo: m, sale = 0 }) {   // sale: equipo que empieza
+  return { equipos, segundos, turnos, mazo: m, sale, pos: 0, turno: 0, jugadas: [], puntos: equipos.map(() => 0), fase: 'pasa' };
 }
-export const equipoDe = p => p.turno % p.equipos.length;
+export const equipoDe = p => (p.turno + (p.sale || 0)) % p.equipos.length;
 export const rondaDe = p => Math.floor(p.turno / p.equipos.length) + 1;
 export const carta = p => p.mazo[p.pos % p.mazo.length];
 export const puntosTurno = jugadas => jugadas.reduce((t, j) => t + PUNTOS[j.r], 0);

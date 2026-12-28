@@ -6,6 +6,7 @@ import { useFx, calm } from './juice.jsx';
 import { Avatar, Burst, useUI } from './ui.jsx';
 import { DeepDive } from './shared.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
+import { ordena } from './parejas.js';
 import { POSTER, PosterArt } from './art.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 
@@ -114,7 +115,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
     const pos = [0, 1, 2, 3, 4].filter(i => !known.has(i)); const i = pos[Math.floor(Math.random() * pos.length)];
     setHint({ i, ch: answer[i] }); toast(`Pista: la letra ${i + 1} es «${answer[i].toUpperCase()}» (−100 pts si aciertas)`);
   };
-  const restart = (ids) => { setTeam(ids); setTurn(0); setScores({}); setSolved({}); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null); setStreak(0); setBurst(0); clearFx(); setHandoff(ids.length > 1); setPhase('play'); };
+  const restart = (ids) => { setTeam(ordena(ids, st.azar)); setTurn(0); setScores({}); setSolved({}); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null); setStreak(0); setBurst(0); clearFx(); setHandoff(ids.length > 1); setPhase('play'); };
 
   /* ---------- Elegir jugadores ---------- */
   if (phase === 'setup') { const P = POSTER.g5; return <div className="max-w-2xl mx-auto animate-rise">
