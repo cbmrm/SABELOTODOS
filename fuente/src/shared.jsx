@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound, Brush, Hand, MessageSquareOff, VenetianMask, CircleDashed, Boxes, PenLine } from 'lucide-react';
+import { Crown, Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound, Brush, Hand, MessageSquareOff, VenetianMask, CircleDashed, Boxes, PenLine } from 'lucide-react';
 import { MAP_POOL } from './Mapa.jsx';
 import { FLAG_POOL } from './Choice.jsx';
 import { QBANK, QCOUNT } from './banks.js';
@@ -42,6 +42,7 @@ export const GAMES = [
   { id: 'g26', title: 'Dibuja y adivina', short: 'Dibuja', sub: 'Uno pinta, todos aciertan', icon: Brush, accent: 'violet', active: true, blurb: 'Uno dibuja en el móvil y los demás intentan acertar la palabra antes de que se acabe el tiempo.' },
   { id: 'g25', title: 'Palabra prohibida', short: 'Prohibida', sub: 'Por equipos, con un móvil', icon: MessageSquareOff, accent: 'rose', active: true, blurb: 'Haz que tu equipo adivine la palabra sin decir las cinco prohibidas, con el tiempo corriendo.' },
   { id: 'g28', title: 'El rosco', short: 'El rosco', sub: 'Una palabra por letra', icon: CircleDashed, accent: 'sky', active: true, blurb: 'Una definición por cada letra, de la A a la Z, contra el reloj.' },
+  { id: 'g32', title: 'Ajedrez', short: 'Ajedrez', sub: 'Contra la máquina y lecciones', icon: Crown, accent: 'emerald', active: true, blurb: 'Juega una partida contra la máquina o a dos en el mismo móvil, y aprende con ejercicios en el tablero.' },
   { id: 'g21', title: 'Solitario', short: 'Solitario', sub: 'Klondike clásico', icon: Spade, accent: 'emerald', active: true, blurb: 'El solitario de toda la vida: ordena las cuatro familias de la A al Rey.' },
 ];
 export const ACC = {

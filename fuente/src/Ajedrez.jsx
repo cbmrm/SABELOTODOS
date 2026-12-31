@@ -113,7 +113,7 @@ export default function Ajedrez({ st, set, back }) {
   if (k >= 0) return <Leccion key={id} l={LECCIONES[k]} st={st} set={set} back={() => open(null)} next={sig && { t: sig.t, go: () => open(sig.id) }} />;
   const hechas = LECCIONES.filter(l => done[l.id]).length, pendiente = LECCIONES.find(l => !done[l.id]);
   return <div className={`${PAPER} p-4 sm:p-7 space-y-5`}>
-    <Back onClick={back}>Aprender</Back>
+    <Back onClick={back}>Ajedrez</Back>
     <header className="text-center border-b-4 border-double border-[#111] pb-3"><Kicker>De cero a tu primera partida</Kicker>
       <h1 className="text-4xl sm:text-5xl font-black" style={SERIF}>Aula de ajedrez</h1>
       <p className="text-sm font-semibold mt-1">{hechas} de {LECCIONES.length} lecciones hechas</p></header>
