@@ -80,6 +80,7 @@ const SOLO_END = {
   'buscaminas': /Otra partida|Has pisado|¡Boom|Reintentar/i,
   'sudoku': /Tres errores|¡Resuelto!/,
   'conexiones': /¡Resuelto!|Sin intentos/,
+  'ajedrez': /¡Jaque mate!/,
   'cálculo rápido': /Otra vez/,
   'el rosco': /Rosco terminado/,
 };
@@ -292,6 +293,16 @@ const scenarios = titles => {
         if (!await c.count() || !await destapar.count()) continue;
         await c.click(); await destapar.first().click();
       }
+    }],
+    'Ajedrez': ['g32', async p => {
+      await openGame(p, 'Ajedrez');
+      // contra la máquina: una jugada y esperar la respuesta
+      await btn(p, '¡A jugar!').first().click();
+      await p.locator('[data-casilla="e2"]').click(); await p.locator('[data-casilla="e4"]').click();
+      await p.getByText('Te toca').waitFor({ timeout: 15000 });
+      await btn(p, 'Pista').first().click(); await btn(p, 'Deshacer').first().click();
+      await btn(p, 'Menú de ajedrez').first().click(); await btn(p, 'Dos en este móvil').first().click(); await btn(p, '¡A jugar!').first().click();
+      for (const s of ['f2', 'f3', 'e7', 'e5', 'g2', 'g4', 'd8', 'h4']) await p.locator(`[data-casilla="${s}"]`).click();
     }],
     'Solitario': ['g21', async p => {
       await openGame(p, 'Solitario'); await jugar(p); await p.waitForTimeout(400);

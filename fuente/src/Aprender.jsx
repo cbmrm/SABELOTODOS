@@ -12,8 +12,6 @@ import { sfx } from './core.js';
 import { RutasPortada, Ruta } from './Rutas.jsx';
 import Linea from './Linea.jsx';
 import { Escuchar } from './Escuchar.jsx';
-import Ajedrez, { Pieza } from './Ajedrez.jsx';
-import { LECCIONES as AJEDREZ } from './ajedrez.js';
 
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const INK = 'border-[3px] border-[#111] text-[#111] shadow-[4px_4px_0_#111]';
@@ -46,7 +44,7 @@ function Daily({ openLesson }) {
     <button type="button" onClick={() => openLesson(id, tema)} className="min-h-11 font-extrabold underline">Leer la lección →</button>
   </section>;
 }
-function Catalog({ st, q, setQ, openTopic, openLesson, openRuta, openLinea, openAjedrez, review, due }) {
+function Catalog({ st, q, setQ, openTopic, openLesson, openRuta, openLinea, review, due }) {
   const f = fold(q.trim());
   const fams = FAMILIAS.map(x => ({ ...x, temas: x.temas.filter(t => !f || fold(t.n + ' ' + t.l.join(' ')).includes(f)) })).filter(x => x.temas.length);
   const done = st.learn?.done || {};
@@ -60,8 +58,6 @@ function Catalog({ st, q, setQ, openTopic, openLesson, openRuta, openLinea, open
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
       {due > 0 && <button type="button" onClick={review} className={`${BTN} sm:!w-auto bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}</div>
     {!f && <>
-      <button type="button" onClick={openAjedrez} className={`${BTN} !bg-[#9BE38A] flex items-center gap-3 text-left`}><span className="w-12 h-12 shrink-0"><Pieza t="n" c="w" /></span>
-        <span className="flex-1"><span className="block text-xl font-black" style={SERIF}>Aula de ajedrez</span><span className="block text-sm font-semibold">Niveles y jugadas en el tablero · {AJEDREZ.filter(l => st.learn?.ajedrez?.[l.id]).length} de {AJEDREZ.length}</span></span><span aria-hidden="true">→</span></button>
       <Daily openLesson={openLesson} />
       <button type="button" onClick={() => openLesson(PORTADA.id, PORTADA.tema)} className="grid md:grid-cols-[3fr_2fr] gap-4 md:gap-6 text-left w-full border-b-2 border-[#111] pb-5">
         <span className="block"><Kicker>{PORTADA.kicker}</Kicker>
@@ -221,8 +217,7 @@ export default function Aprender({ st, set, reto, onReto }) {
   if (page.k === 'topic') return <Topic st={st} name={page.name} back={() => go({ k: 'home' })} start={id => go({ k: 'lesson', id, name: page.name })} />;
   if (page.k === 'lesson') return <Lesson key={page.id + (page.reto?.k || '')} reto={page.reto} id={page.id} st={st} set={set} back={() => go(page.de || { k: 'topic', name: page.name })} />;
   if (page.k === 'ruta') return <Ruta key={page.id} id={page.id} st={st} set={set} back={() => go({ k: 'home' })} start={l => go({ k: 'lesson', id: l, de: page })} />;
-  if (page.k === 'ajedrez') return <Ajedrez st={st} set={set} back={() => go({ k: 'home' })} />;
   if (page.k === 'linea') return <Linea back={() => go({ k: 'home' })} zona={linea.zona} y={linea.y} setZona={zona => setLinea(v => ({ ...v, zona }))} setY={y => setLinea(v => ({ ...v, y }))} open={id => go({ k: 'lesson', id, de: page })} />;
   if (page.k === 'review') return <Review st={st} set={set} back={() => go({ k: 'home' })} />;
-  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} openRuta={id => go({ k: 'ruta', id })} openLinea={() => go({ k: 'linea' })} openAjedrez={() => go({ k: 'ajedrez' })} />;
+  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} openRuta={id => go({ k: 'ruta', id })} openLinea={() => go({ k: 'linea' })} />;
 }

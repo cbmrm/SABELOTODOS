@@ -10,6 +10,7 @@ export const POSTER = {
   g7: { bg: 'from-sky-400 via-blue-500 to-indigo-700', glow: 'shadow-sky-500/30', ink: 'text-sky-950', ring: 'ring-sky-200/60' },
   g8: { bg: 'from-yellow-300 via-amber-500 to-red-600', glow: 'shadow-amber-500/30', ink: 'text-amber-950', ring: 'ring-amber-200/60' },
   g10: { bg: 'from-sky-500 via-blue-700 to-slate-900', glow: 'shadow-sky-500/30', ink: 'text-sky-950', ring: 'ring-sky-200/60' },
+  g32: { bg: 'from-emerald-400 via-emerald-700 to-slate-900', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-emerald-200/60' },
   g30: { bg: 'from-fuchsia-500 via-violet-600 to-slate-900', glow: 'shadow-fuchsia-500/30', ink: 'text-fuchsia-950', ring: 'ring-fuchsia-200/60' },
   g29: { bg: 'from-violet-500 via-indigo-600 to-slate-900', glow: 'shadow-violet-500/30', ink: 'text-violet-950', ring: 'ring-violet-200/60' },
   g24: { bg: 'from-rose-500 via-red-700 to-slate-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
@@ -86,6 +87,10 @@ export function PosterArt({ id, className = '' }) {
   if (id === 'g11') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float-2"><rect x="30" y="70" width="56" height="70" rx="8" fill="white" fillOpacity=".92" /><rect x="114" y="30" width="56" height="110" rx="8" fill="white" /></g>
     <path d="M58 56l10-14 10 14z" fill="#fde047" /><path d="M142 16l10 14h-20z" fill="#22c55e" />
+  </svg>;
+  if (id === 'g32') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
+    <g className="art-float">{Array.from({ length: 16 }, (_, i) => <rect key={i} x={48 + (i % 4) * 32} y={16 + Math.floor(i / 4) * 32} width="32" height="32" fill={(i + Math.floor(i / 4)) % 2 ? '#14532d' : '#fff'} fillOpacity=".9" />)}</g>
+    <g className="art-float-2" fill="#fde047" stroke="#111" strokeWidth="3" strokeLinejoin="round"><path d="M118 132c0-28 26-31 24-52l-26 16-15-10 10-25 25-19 3-13 12 13c28 10 38 38 31 90z" /><rect x="108" y="132" width="76" height="14" rx="6" /></g>
   </svg>;
   if (id === 'g30') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float">{['P', 'A', 'R', '', 'N', '', 'S', 'O', 'L', '', 'M', 'A', 'R', '', 'O', '', 'L', '', 'U', 'Z'].map((ch, i) => { const x = 40 + (i % 5) * 28, y = 24 + Math.floor(i / 5) * 28;
